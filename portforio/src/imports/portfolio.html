@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KY | Web Design Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --off-white: #f8f8f6;
+      --light-gray: #efefed;
+      --mid-gray: #999990;
+      --dark: #1a1a1a;
+      --accent: #2a5caa;
+      --accent-light: #e8eef8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--light-gray);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      color: var(--dark);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 40px;
+    }
+
+    nav ul a {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--mid-gray);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav ul a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 48px 80px;
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: 'KY';
+      position: absolute;
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 320px;
+      font-weight: 600;
+      color: var(--light-gray);
+      letter-spacing: -10px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-content { max-width: 640px; position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 32px;
+    }
+
+    .hero-title strong {
+      font-weight: 600;
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--mid-gray);
+      line-height: 2;
+      margin-bottom: 48px;
+      max-width: 480px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 36px;
+      background: var(--dark);
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: background 0.3s;
+    }
+
+    .hero-cta:hover { background: var(--accent); }
+
+    /* SECTION COMMON */
+    section { padding: 100px 48px; }
+
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--dark);
+      margin-bottom: 48px;
+    }
+
+    /* WORKS */
+    #works { background: var(--off-white); }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 32px;
+    }
+
+    .work-card {
+      background: var(--white);
+      overflow: hidden;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    }
+
+    .work-thumb {
+      width: 100%;
+      height: 280px;
+      overflow: hidden;
+      background: var(--light-gray);
+      position: relative;
+    }
+
+    .work-thumb iframe {
+      width: 170%;
+      height: 170%;
+      transform: scale(0.59);
+      transform-origin: top left;
+      border: none;
+      pointer-events: none;
+    }
+
+    .work-info { padding: 28px 32px; }
+
+    .work-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 12px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .work-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .work-desc {
+      font-size: 13px;
+      color: var(--mid-gray);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .work-link {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--dark);
+      text-decoration: none;
+      border-bottom: 1px solid var(--dark);
+      padding-bottom: 2px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+
+    .work-link:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ABOUT */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 14px;
+      color: var(--mid-gray);
+      line-height: 2;
+      margin-bottom: 16px;
+    }
+
+    .about-skills {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .skill-item { border-top: 1px solid var(--light-gray); padding-top: 20px; }
+
+    .skill-name {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .skill-bar {
+      height: 2px;
+      background: var(--light-gray);
+      position: relative;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 1s ease;
+    }
+
+    /* CONTACT */
+    #contact {
+      background: var(--dark);
+      color: var(--white);
+      text-align: center;
+    }
+
+    #contact .section-label { color: #6a9fd8; }
+    #contact .section-title { color: var(--white); }
+
+    .contact-desc {
+      font-size: 14px;
+      color: var(--mid-gray);
+      margin-bottom: 48px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 48px;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .contact-link:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 32px 48px;
+      border-top: 1px solid var(--light-gray);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      color: var(--mid-gray);
+      letter-spacing: 1px;
+    }
+
+    /* FADE IN */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      nav ul { gap: 20px; }
+      .hero { padding: 100px 24px 60px; }
+      .hero::before { font-size: 160px; right: -20px; }
+      section { padding: 70px 24px; }
+      .works-grid { grid-template-columns: 1fr; }
+      #about { grid-template-columns: 1fr; gap: 48px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">K<span>Y</span></a>
+    <ul>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Web Design & Development</p>
+      <h1 class="hero-title">
+        Clean &<br>
+        <strong>Stylish</strong>
+        Web Design.
+      </h1>
+      <p class="hero-desc">
+        中小企業・個人事業主向けに、現代的でスタイリッシュなWebサイトを制作しています。
+        見た目の美しさと使いやすさを両立した、ビジネスに貢献するサイトをお届けします。
+      </p>
+      <a href="#works" class="hero-cta">View Works →</a>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works">
+    <p class="section-label fade-in">Portfolio</p>
+    <h2 class="section-title fade-in">制作実績</h2>
+    <div class="works-grid">
+
+      <div class="work-card fade-in">
+        <div class="work-thumb">
+          <iframe src="https://h-prei.vercel.app/" scrolling="no" loading="lazy" title="建築会社サイト A"></iframe>
+        </div>
+        <div class="work-info">
+          <span class="work-tag">建築会社</span>
+          <h3 class="work-title">建築会社 コーポレートサイト A</h3>
+          <p class="work-desc">スタイリッシュで現代的なデザイン。スマホ対応・スクロールアニメーション実装済み。</p>
+          <a href="https://h-prei.vercel.app/" target="_blank" class="work-link">サイトを見る →</a>
+        </div>
+      </div>
+
+      <div class="work-card fade-in">
+        <div class="work-thumb">
+          <iframe src="https://www.genspark.ai/api/code_sandbox_light_git/preview/2073f587-0fd6-417d-af98-625febbc0cfb/index.html?canvas_history_id=6d4a386452d3d69d4298316b227fc27e13e83e34" scrolling="no" loading="lazy" title="建築会社サイト B"></iframe>
+        </div>
+        <div class="work-info">
+          <span class="work-tag">建築会社</span>
+          <h3 class="work-title">建築会社 コーポレートサイト B</h3>
+          <p class="work-desc">クリーンなレイアウトと洗練されたタイポグラフィで信頼感を表現したサイト。</p>
+          <a href="https://www.genspark.ai/api/code_sandbox_light_git/preview/2073f587-0fd6-417d-af98-625febbc0cfb/index.html?canvas_history_id=6d4a386452d3d69d4298316b227fc27e13e83e34" target="_blank" class="work-link">サイトを見る →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-text">
+      <p class="section-label fade-in">About</p>
+      <h2 class="section-title fade-in">について</h2>
+      <p class="fade-in">
+        京都を拠点に、中小企業・個人事業主向けのWebサイト制作を行っています。
+        最新のデザイントレンドとAI技術を活用し、大手制作会社よりも低コスト・短納期での制作が強みです。
+      </p>
+      <p class="fade-in">
+        「ホームページを持ちたいけど何から始めればいいかわからない」という方も、
+        丁寧にサポートしながら進めますので、お気軽にご相談ください。
+      </p>
+    </div>
+    <div class="about-skills fade-in">
+      <div class="skill-item">
+        <p class="skill-name">Web Design</p>
+        <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <p class="skill-name">HTML / CSS</p>
+        <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
+      </div>
+      <div class="skill-item">
+        <p class="skill-name">Responsive Design</p>
+        <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <p class="skill-name">JavaScript</p>
+        <div class="skill-bar"><div class="skill-fill" style="width: 75%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label fade-in">Contact</p>
+    <h2 class="section-title fade-in">お問い合わせ</h2>
+    <p class="contact-desc fade-in">ホームページ制作のご相談は、お気軽にどうぞ。</p>
+    <a href="mailto:kojima.design.web@gmail.com" class="contact-link fade-in">メールで相談する →</a>
+  </section>
+
+  <footer>
+    <p>© 2026 KY Web Design</p>
+    <p>Kyoto, Japan</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
